@@ -160,7 +160,50 @@ Thus, Kubernetes resources were successfully created, scaled, exposed, inspected
 
 ---
 
-If you want, I can also give:
-✔ Kubernetes diagram (Pods → ReplicaSet → Deployment)
-✔ Viva questions
-✔ Easy 5-line memory trick for exams
+
+kubectl create deployment myapp --image=nginx:latest
+kubectl get deployments
+kubectl get pods
+
+# Scale up to 3 replicas
+kubectl scale deployment myapp --replicas=3
+kubectl get pods
+
+# Scale back down
+kubectl scale deployment myapp --replicas=1
+
+
+kubectl expose deployment myapp --port=80 --type=NodePort
+kubectl get services
+kubectl describe pod <pod-name>
+kubectl logs <pod-name>
+
+# Clean up
+kubectl delete deployment myapp
+kubectl delete service myapp
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: myapp
+  template:
+    metadata:
+      labels:
+        app: myapp
+    spec:
+      containers:
+      - name: myapp
+        image: nginx:latest
+        ports:
+        - containerPort: 80
+
+
+kubectl apply -f deployment.yaml
+kubectl get all
+        
+
